@@ -714,10 +714,9 @@ fn parse_rclone_config_str(content: &str) -> Vec<AccountConfig> {
 
 /// Discovers S3 sessions from local WinSCP storage (`.ini` files or Windows Registry).
 pub fn discover_winscp_profiles() -> Result<Vec<AccountConfig>> {
-    let mut accounts = Vec::new();
-
     #[cfg(target_os = "windows")]
     {
+        let mut accounts = Vec::new();
         if let Some(appdata) = std::env::var_os("APPDATA") {
             let p = PathBuf::from(&appdata).join("WinSCP.ini");
             if p.is_file()
@@ -746,9 +745,13 @@ pub fn discover_winscp_profiles() -> Result<Vec<AccountConfig>> {
         if accounts.is_empty() {
             accounts.extend(discover_winscp_registry_sessions());
         }
+        Ok(accounts)
     }
 
-    Ok(accounts)
+    #[cfg(not(target_os = "windows"))]
+    {
+        Ok(Vec::new())
+    }
 }
 
 /// Imports S3 sessions (`FSProtocol=8`) from a WinSCP `.ini` file.
