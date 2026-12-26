@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=s3fast
+GenericName=Storage Browser
+Comment=High-Speed Multi-Account Storage Browser
+Exec=s3fast
+Icon=s3fast
+Terminal=false
+Categories=Network;FileTransfer;Utility;
+Keywords=s3;aws;r2;minio;cloud;storage;bucket;
+StartupWMClass=s3fast
