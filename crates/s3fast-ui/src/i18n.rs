@@ -286,12 +286,18 @@ pub struct Strings {
     pub pause: &'static str,
     pub resume: &'static str,
 
-    // System Tray
+    // System Tray (Windows-only)
+    #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
     pub tray_idle_tooltip: &'static str,
+    #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
     pub tray_idle_header: &'static str,
+    #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
     pub tray_show_app: &'static str,
+    #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
     pub tray_resume_all: &'static str,
+    #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
     pub tray_pause_all: &'static str,
+    #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
     pub tray_quit_app: &'static str,
 }
 
@@ -501,6 +507,7 @@ impl Strings {
         }
     }
 
+    #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
     pub fn tray_tooltip_active(
         &self,
         running: usize,
@@ -537,6 +544,7 @@ impl Strings {
         }
     }
 
+    #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
     pub fn tray_tooltip_queued(&self, queued: usize) -> String {
         match current_language() {
             Language::En => format!("s3fast — {queued} transfer(s) queued"),
@@ -545,6 +553,7 @@ impl Strings {
         }
     }
 
+    #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
     pub fn tray_tooltip_paused(&self, paused: usize) -> String {
         match current_language() {
             Language::En => format!("s3fast — {paused} transfer(s) paused"),
@@ -553,6 +562,7 @@ impl Strings {
         }
     }
 
+    #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
     pub fn tray_header_running(
         &self,
         running: usize,
@@ -586,6 +596,7 @@ impl Strings {
         }
     }
 
+    #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
     pub fn tray_header_queued(&self, queued: usize) -> String {
         match current_language() {
             Language::En => format!("Queued: {queued} transfer(s)"),
@@ -594,6 +605,7 @@ impl Strings {
         }
     }
 
+    #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
     pub fn tray_header_paused(&self, paused: usize) -> String {
         match current_language() {
             Language::En => format!("Paused: {paused} transfer(s)"),
@@ -602,6 +614,7 @@ impl Strings {
         }
     }
 
+    #[cfg_attr(not(target_os = "windows"), allow(dead_code))]
     pub fn tray_and_more(&self, n: usize) -> String {
         match current_language() {
             Language::En => format!("  ... and {n} more"),
